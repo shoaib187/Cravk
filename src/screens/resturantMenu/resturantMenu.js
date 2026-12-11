@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  Image,
   ScrollView,
   TouchableOpacity,
   StatusBar,
@@ -14,6 +13,8 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 
 import { Fonts } from '../../components/constants/fonts/font';
 import { Colors } from '../../components/constants/color/color';
+import StoreCard from '../../components/resturantMenu/storeCard/storeCard';
+import MenuItem from '../../components/resturantMenu/menuItem/menuItem';
 import {
   FontSize,
   Spacing,
@@ -67,12 +68,6 @@ const menuItems = [
   },
 ];
 
-const tabs = [
-  { name: 'home-outline', active: false },
-  { name: 'storefront-outline', active: true },
-  { name: 'git-network-outline', active: false },
-  { name: 'person-outline', active: false },
-];
 
 export default function RestaurantMenuScreen({ navigation }) {
   const [activeCategory, setActiveCategory] = useState('Trending Picks 🔥');
@@ -108,67 +103,7 @@ export default function RestaurantMenuScreen({ navigation }) {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-        {/* ── Store card ── */}
-        <View style={styles.storeCard}>
-          <View style={styles.storeRow}>
-            <View style={styles.storeLogoWrap}>
-              <Image
-                source={{
-                  uri: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=200&auto=format&fit=crop',
-                }}
-                style={styles.storeLogo}
-                resizeMode="cover"
-              />
-            </View>
-
-            <View style={styles.storeInfo}>
-              <Text style={styles.storeDeliveredBy}>Delivered by talabat</Text>
-              <Text style={styles.storeName}>Bartone</Text>
-              <Text style={styles.storeCategories} numberOfLines={1}>
-                Healthy, Cafe, Breakfast, Coffee
-              </Text>
-
-              <View style={styles.storeMetaRow}>
-                <Ionicons
-                  name="time-outline"
-                  size={11}
-                  color="#666"
-                  style={styles.metaIcon}
-                />
-                <Text style={styles.metaText}>25-60 mins</Text>
-                <Text style={styles.metaDot}>•</Text>
-                <Ionicons
-                  name="bicycle-outline"
-                  size={11}
-                  color="#666"
-                  style={styles.metaIcon}
-                />
-                <Text style={styles.metaText}>Free</Text>
-              </View>
-            </View>
-          </View>
-
-          {/* Rating badge */}
-          <View style={styles.ratingBadge}>
-            <Ionicons
-              name="star"
-              size={10}
-              color={Colors.primary}
-              style={{ marginRight: 3 }}
-            />
-            <Text style={styles.ratingText}>4.9</Text>
-          </View>
-
-          {/* Promo pill */}
-          <View style={styles.promoPill}>
-            <Text style={styles.promoEmoji}>🚚</Text>
-            <Text style={styles.promoText}>
-              Get your first 4 orders delivered free
-            </Text>
-          </View>
-        </View>
-
-        {/* ── Category tabs ── */}
+       <StoreCard/>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -218,40 +153,7 @@ export default function RestaurantMenuScreen({ navigation }) {
         {/* ── 2-column grid ── */}
         <View style={styles.grid}>
           {menuItems.map((item) => (
-            <View key={item.id} style={styles.gridItem}>
-              <View style={styles.menuCard}>
-                <View style={styles.menuImageWrap}>
-                  <Image
-                    source={{ uri: item.image }}
-                    style={styles.menuImage}
-                    resizeMode="cover"
-                  />
-                  <View style={styles.discountBadge}>
-                    <Text style={styles.discountText}>{item.discount}</Text>
-                  </View>
-                </View>
-
-                <Text style={styles.menuName} numberOfLines={1}>
-                  {item.name}
-                </Text>
-                <Text style={styles.menuDescription} numberOfLines={1}>
-                  {item.description}
-                </Text>
-
-                <View style={styles.menuBottomRow}>
-                  <Text style={styles.menuPrice}>
-                    <Text style={styles.menuPriceCurrency}>$</Text>
-                    {item.price}
-                  </Text>
-                  <TouchableOpacity
-                    style={styles.addButton}
-                    activeOpacity={0.85}
-                  >
-                    <Ionicons name="add" size={18} color="#FFFFFF" />
-                  </TouchableOpacity>
-                </View>
-              </View>
-            </View>
+           <MenuItem item={item} />
           ))}
         </View>
       </ScrollView>
